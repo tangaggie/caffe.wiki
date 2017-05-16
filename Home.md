@@ -20,9 +20,9 @@
 ### +CUDNN
 ### +Caffe
 ***
-I found a useful wiki :1st_place_medal: 
+I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-script-for-ubuntu-16.04---support-Cuda-8
 
-`# Add Nvidia's cuda repository
+# Add Nvidia's cuda repository
 if [ ! -f "/tmp/cudnn-8.0-linux-x64-v6.0.tgz" ] ; then
   exit 1;
 fi
@@ -91,4 +91,4 @@ make -j 8 all py
 make -j 8 test
 make runtest
 
-echo "export PYTHONPATH=/opt/cat-dogs/repo/caffe/python:$PYTHONPATH" >> ~/.bashrc`
+echo "export PYTHONPATH=/opt/cat-dogs/repo/caffe/python:$PYTHONPATH" >> ~/.bashrc
