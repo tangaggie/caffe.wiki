@@ -10,7 +10,9 @@ In addition, when using the runfile installation method, the LD_LIBRARY_PATH var
 To change the environment variables for 64-bit operating systems:
 $ export LD_LIBRARY_PATH=/usr/local/cuda-8.0.61/lib64\
                          ${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-Read more at: http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#ixzz4hE7FjCCY 
+ 
+***
+
 Error : /usr/bin/ld: cannot find -lnvcuvid 
 ANswer :
 A lazy fix would be to run (for cuda 8.0):
