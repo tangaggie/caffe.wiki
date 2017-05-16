@@ -13,7 +13,8 @@ $ export LD_LIBRARY_PATH=/usr/local/cuda-8.0.61/lib64\
  
 ***
 
-Error : /usr/bin/ld: cannot find -lnvcuvid __
+Error : /usr/bin/ld: cannot find -lnvcuvid
+
 Answer :
 A lazy fix would be to run (for cuda 8.0):
 
