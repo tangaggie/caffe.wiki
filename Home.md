@@ -13,8 +13,8 @@ $ export LD_LIBRARY_PATH=/usr/local/cuda-8.0.61/lib64\
  
 ***
 
-Error : /usr/bin/ld: cannot find -lnvcuvid 
-ANswer :
+Error : /usr/bin/ld: cannot find -lnvcuvid __
+Answer :
 A lazy fix would be to run (for cuda 8.0):
 
 find . -type f -execdir sed -i 's/UBUNTU_PKG_NAME = "nvidia-367"/UBUNTU_PKG_NAME = "nvidia-375"/g' '{}' \;
