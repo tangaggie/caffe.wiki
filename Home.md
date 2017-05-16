@@ -2,7 +2,7 @@
 ## tips :100: 
 ### +Driver
 ### +CUDA
-    6.1.1. Environment Setup
+    <6.1.1. Environment Setup
 The PATH variable needs to include /usr/local/cuda-8.0.61/bin
 To add this path to the PATH variable:
 $ export PATH=/usr/local/cuda-8.0.61/bin${PATH:+:${PATH}}
@@ -20,7 +20,6 @@ A lazy fix would be to run (for cuda 8.0):
 
 find . -type f -execdir sed -i 's/UBUNTU_PKG_NAME = "nvidia-367"/UBUNTU_PKG_NAME = "nvidia-375"/g' '{}' \;
 
-in ~/NVIDIA_CUDA-8.0_Samples/.
-Answer : 
+in ~/NVIDIA_CUDA-8.0_Samples/.>
 ### +CUDNN
 ### +Caffe
