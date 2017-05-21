@@ -25,34 +25,34 @@
 ***
 I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-script-for-ubuntu-16.04---support-Cuda-8
 
-# Add Nvidia's cuda repository
-if [ ! -f "/tmp/cudnn-8.0-linux-x64-v6.0.tgz" ] ; then
-  exit 1;
-fi
-wget http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1604/x86_64/cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
-sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
+># Add Nvidia's cuda repository
+>if [ ! -f "/tmp/cudnn-8.0-linux-x64-v6.0.tgz" ] ; then
+>  exit 1;
+>fi
+>wget http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1604/x86_64/cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
+>sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
 
-sudo apt-get update
-# Note that we do upgrade and not dist-upgrade so that we don't install
-# new kernels; this script will install the nvidia driver in the *currently
-# running* kernel.
-sudo apt-get upgrade -y
-sudo apt-get install -y opencl-headers build-essential protobuf-compiler \
-    libprotoc-dev libboost-all-dev libleveldb-dev hdf5-tools libhdf5-serial-dev \
-    libopencv-core-dev  libopencv-highgui-dev libsnappy-dev \
-    libatlas-base-dev cmake libstdc++6-4.8-dbg libgoogle-glog0v5 libgoogle-glog-dev \
-    libgflags-dev liblmdb-dev git python-pip gfortran libopencv-dev
-sudo apt-get clean
+>sudo apt-get update
+># Note that we do upgrade and not dist-upgrade so that we don't install
+># new kernels; this script will install the nvidia driver in the *currently
+># running* kernel.
+>sudo apt-get upgrade -y
+>sudo apt-get install -y opencl-headers build-essential protobuf-compiler \
+>    libprotoc-dev libboost-all-dev libleveldb-dev hdf5-tools libhdf5-serial-dev \
+>    libopencv-core-dev  libopencv-highgui-dev libsnappy-dev \
+>    libatlas-base-dev cmake libstdc++6-4.8-dbg libgoogle-glog0v5 libgoogle-glog-dev \
+>    libgflags-dev liblmdb-dev git python-pip gfortran libopencv-dev
+>sudo apt-get clean
 
-# Nvidia's driver depends on the drm module, but that's not included in the default
-# 'virtual' ubuntu that's on the cloud (as it usually has no graphics).  It's 
-# available in the linux-image-extra-virtual package (and linux-image-generic supposedly),
-# but just installing those directly will install the drm module for the NEWEST available
-# kernel, not the one we're currently running.  Hence, we need to specify the version
-# manually.  This command will probably need to be re-run every time you upgrade the
-# kernel and reboot.
-#sudo apt-get install -y linux-headers-virtual linux-source linux-image-extra-virtual
-sudo apt-get install -y linux-image-extra-`uname -r` linux-headers-`uname -r` linux-image-`uname -r`
+># Nvidia's driver depends on the drm module, but that's not included in the default
+># 'virtual' ubuntu that's on the cloud (as it usually has no graphics).  It's 
+># available in the linux-image-extra-virtual package (and linux-image-generic supposedly),
+># but just installing those directly will install the drm module for the NEWEST available
+># kernel, not the one we're currently running.  Hence, we need to specify the version
+># manually.  This command will probably need to be re-run every time you upgrade the
+># kernel and reboot.
+>#sudo apt-get install -y linux-headers-virtual linux-source linux-image-extra-virtual
+>sudo apt-get install -y linux-image-extra-`uname -r` linux-headers-`uname -r` linux-image-`uname -r`
 
 sudo apt-get install -y cuda
 sudo apt-get clean
