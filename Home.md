@@ -96,4 +96,4 @@ I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-scrip
 >make -j 8 test
 >make runtest
 
-echo "export PYTHONPATH=/opt/cat-dogs/repo/caffe/python:$PYTHONPATH" >> ~/.bashrc
+>echo "export PYTHONPATH=/opt/cat-dogs/repo/caffe/python:$PYTHONPATH" >> ~/.bashrc
