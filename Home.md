@@ -16,7 +16,8 @@
 >A lazy fix would be to run (for cuda 8.0):
 >find . -type f -execdir sed -i 's/UBUNTU_PKG_NAME = "nvidia-367"/UBUNTU_PKG_NAME = "nvidia-375"/g' '{}' \;
 >in ~/NVIDIA_CUDA-8.0_Samples/.
-### +Opencv
+### +Opencv`http://docs.opencv.org/trunk/d7/d9f/tutorial_linux_install.html`
+
 ### +CUDNN
 ### +Caffe
 ***
