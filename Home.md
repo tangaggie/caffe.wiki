@@ -33,6 +33,7 @@ I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-scrip
 >sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
 
 >sudo apt-get update
+
     ># Note that we do upgrade and not dist-upgrade so that we don't install
     ># new kernels; this script will install the nvidia driver in the *currently
     ># running* kernel.
@@ -51,30 +52,31 @@ I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-scrip
     ># kernel, not the one we're currently running.  Hence, we need to specify the version
     ># manually.  This command will probably need to be re-run every time you upgrade the
     ># kernel and reboot.
->#sudo apt-get install -y linux-headers-virtual linux-source linux-image-extra-virtual
+    >#sudo apt-get install -y linux-headers-virtual linux-source linux-image-extra-virtual
 >sudo apt-get install -y linux-image-extra-`uname -r` linux-headers-`uname -r` linux-image-`uname -r`
 
 >sudo apt-get install -y cuda
 >sudo apt-get clean
 
-># Optionally, download your own cudnn; requires registration.  
+    ># Optionally, download your own cudnn; requires registration.  
 >if [ -f "/tmp/cudnn-8.0-linux-x64-v6.0.tgz" ] ; then
 >  tar -xvf /tmp/cudnn-8.0-linux-x64-v6.0.tgz -C /tmp
 >  sudo cp -P /tmp/cuda/lib64 /usr/local/cuda/lib64
 >  sudo cp /tmp/cuda/include /usr/local/cuda/include
 >fi
-># Need to put cuda on the linker path.  This may not be the best way, but it works.
+
+    ># Need to put cuda on the linker path.  This may not be the best way, but it works.
 >sudo sh -c "sudo echo '/usr/local/cuda/lib64' > /etc/ld.so.conf.d/cuda_hack.conf"
 >sudo ldconfig /usr/local/cuda/lib64
 
 
-># Get caffe, and install python requirements
+    ># Get caffe, and install python requirements
 >git clone https://github.com/BVLC/caffe.git
 >cd caffe
 >cd python
 >for req in $(cat requirements.txt); do sudo pip install $req; done
 
-># Prepare Makefile.config so that it can build on aws
+    ># Prepare Makefile.config so that it can build on aws
 >cd ../
 >cp Makefile.config.example Makefile.config
 >if [ -f "../cudnn-8.0-linux-x64-v6.0.tgz" ] ; then
@@ -88,7 +90,7 @@ I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-scrip
 >sudo ln -s /usr/lib/x86_64-linux-gnu/libhdf5_serial.so.10.1.0 /usr/lib/x86_64-linux-gnu/libhdf5.so
 >sudo ln -s /usr/lib/x86_64-linux-gnu/libhdf5_serial_hl.so.10.0.2 /usr/lib/x86_64-linux-gnu/libhdf5_hl.so
 
-># And finally build!
+    ># And finally build!
 >make -j 8 all py
 
 >make -j 8 test
