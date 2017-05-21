@@ -25,7 +25,7 @@
 ***
 I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-script-for-ubuntu-16.04---support-Cuda-8
 
-># Add Nvidia's cuda repository
+    ># Add Nvidia's cuda repository
 >if [ ! -f "/tmp/cudnn-8.0-linux-x64-v6.0.tgz" ] ; then
 >  exit 1;
 >fi
@@ -33,9 +33,9 @@ I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-scrip
 >sudo dpkg -i cuda-repo-ubuntu1604_8.0.61-1_amd64.deb
 
 >sudo apt-get update
-># Note that we do upgrade and not dist-upgrade so that we don't install
-># new kernels; this script will install the nvidia driver in the *currently
-># running* kernel.
+    ># Note that we do upgrade and not dist-upgrade so that we don't install
+    ># new kernels; this script will install the nvidia driver in the *currently
+    ># running* kernel.
 >sudo apt-get upgrade -y
 >sudo apt-get install -y opencl-headers build-essential protobuf-compiler \
 >    libprotoc-dev libboost-all-dev libleveldb-dev hdf5-tools libhdf5-serial-dev \
