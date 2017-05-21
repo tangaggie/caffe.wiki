@@ -2,7 +2,7 @@
 ## tips :100: 
 ### +Driver
 ### +CUDA
->6.1.1. Environment Setup
+    >6.1.1. Environment Setup
 >The PATH variable needs to include /usr/local/cuda-8.0.61/bin
 >To add this path to the PATH variable:
 >$ export PATH=/usr/local/cuda-8.0.61/bin${PATH:+:${PATH}}
