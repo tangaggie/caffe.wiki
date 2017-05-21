@@ -44,13 +44,13 @@ I found a useful wiki :https://github.com/BVLC/caffe/wiki/Caffe-installing-scrip
 >    libgflags-dev liblmdb-dev git python-pip gfortran libopencv-dev
 >sudo apt-get clean
 
-># Nvidia's driver depends on the drm module, but that's not included in the default
-># 'virtual' ubuntu that's on the cloud (as it usually has no graphics).  It's 
-># available in the linux-image-extra-virtual package (and linux-image-generic supposedly),
-># but just installing those directly will install the drm module for the NEWEST available
-># kernel, not the one we're currently running.  Hence, we need to specify the version
-># manually.  This command will probably need to be re-run every time you upgrade the
-># kernel and reboot.
+    ># Nvidia's driver depends on the drm module, but that's not included in the default
+    ># 'virtual' ubuntu that's on the cloud (as it usually has no graphics).  It's 
+    ># available in the linux-image-extra-virtual package (and linux-image-generic supposedly),
+    ># but just installing those directly will install the drm module for the NEWEST available
+    ># kernel, not the one we're currently running.  Hence, we need to specify the version
+    ># manually.  This command will probably need to be re-run every time you upgrade the
+    ># kernel and reboot.
 >#sudo apt-get install -y linux-headers-virtual linux-source linux-image-extra-virtual
 >sudo apt-get install -y linux-image-extra-`uname -r` linux-headers-`uname -r` linux-image-`uname -r`
 
